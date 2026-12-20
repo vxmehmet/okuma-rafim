@@ -95,15 +95,16 @@ class _RafimScreenState extends State<RafimScreen> {
   }
 
   Future<void> _sayfaGuncelle(RafKitap rafKitap) async {
-    final controller = TextEditingController(text: '${rafKitap.okunanSayfa}');
-
     final formKey = GlobalKey<FormState>();
     final toplamSayfa = rafKitap.kitap.sayfaSayisi;
+
+    int girilenSayfa = rafKitap.okunanSayfa;
 
     final yeniSayfa = await showDialog<int>(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
+          scrollable: true,
           title: const Text('Okuma ilerlemesi'),
           content: Form(
             key: formKey,
@@ -120,7 +121,7 @@ class _RafimScreenState extends State<RafimScreen> {
                 ),
                 const SizedBox(height: 16),
                 TextFormField(
-                  controller: controller,
+                  initialValue: '${rafKitap.okunanSayfa}',
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(
                     labelText: 'Kaldığın sayfa',
@@ -140,6 +141,9 @@ class _RafimScreenState extends State<RafimScreen> {
 
                     return null;
                   },
+                  onSaved: (value) {
+                    girilenSayfa = int.parse(value!.trim());
+                  },
                 ),
               ],
             ),
@@ -151,11 +155,12 @@ class _RafimScreenState extends State<RafimScreen> {
             ),
             FilledButton(
               onPressed: () {
-                if (formKey.currentState!.validate()) {
-                  Navigator.pop(
-                    dialogContext,
-                    int.parse(controller.text.trim()),
-                  );
+                final form = formKey.currentState;
+
+                if (form != null && form.validate()) {
+                  form.save();
+
+                  Navigator.pop(dialogContext, girilenSayfa);
                 }
               },
               child: const Text('Kaydet'),
@@ -163,11 +168,6 @@ class _RafimScreenState extends State<RafimScreen> {
           ],
         );
       },
-    );
-
-    Future.delayed(
-      const Duration(milliseconds: 500),
-      () => controller.dispose(),
     );
 
     if (!mounted || yeniSayfa == null) return;

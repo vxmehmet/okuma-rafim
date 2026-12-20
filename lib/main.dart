@@ -1,6 +1,8 @@
 
 import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
+import 'models/kullanici.dart';
+import 'screens/giris_screen.dart';
 
 void main() {
   runApp(const OkumaRafimApp());
@@ -15,6 +17,7 @@ class OkumaRafimApp extends StatefulWidget {
 
 class _OkumaRafimAppState extends State<OkumaRafimApp> {
   bool isDarkMode = false;
+  Kullanici? kullanici;
 
   @override
   Widget build(BuildContext context) {
@@ -24,39 +27,34 @@ class _OkumaRafimAppState extends State<OkumaRafimApp> {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('Okuma Rafım'),
-          actions: [
-            Switch(
-              value: isDarkMode,
-              onChanged: (value) {
+      home: kullanici == null
+          ? GirisScreen(
+              onKayit: (yeniKullanici) {
                 setState(() {
-                  isDarkMode = value;
+                  kullanici = yeniKullanici;
                 });
               },
-            ),
-          ],
-        ),
-        body: const Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Icon(Icons.auto_stories_rounded, size: 80),
-              SizedBox(height: 20),
-              Text(
-                'Okuma Rafım',
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
+            )
+          : Scaffold(
+              appBar: AppBar(
+                title: const Text('Okuma Rafım'),
+                actions: [
+                  Switch(
+                    value: isDarkMode,
+                    onChanged: (value) {
+                      setState(() {
+                        isDarkMode = value;
+                      });
+                    },
+                  ),
+                ],
+              ),
+              body: Center(
+                child: Text(
+                  'Hoş geldin, ${kullanici!.adSoyad}!',
                 ),
               ),
-              SizedBox(height: 8),
-              Text('Her kitap yeni bir başlangıç.'),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }

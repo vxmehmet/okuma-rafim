@@ -1,14 +1,11 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/kullanici.dart';
 
 class GirisScreen extends StatefulWidget {
   final ValueChanged<Kullanici> onKayit;
 
-  const GirisScreen({
-    super.key,
-    required this.onKayit,
-  });
+  const GirisScreen({super.key, required this.onKayit});
 
   @override
   State<GirisScreen> createState() => _GirisScreenState();
@@ -60,10 +57,7 @@ class _GirisScreenState extends State<GirisScreen> {
 
   void _mesajGoster(String mesaj) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(mesaj),
-        behavior: SnackBarBehavior.floating,
-      ),
+      SnackBar(content: Text(mesaj), behavior: SnackBarBehavior.floating),
     );
   }
 
@@ -127,9 +121,7 @@ class _GirisScreenState extends State<GirisScreen> {
                     Text(
                       'Her kitap yeni bir başlangıç.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: renkler.onSurfaceVariant,
-                      ),
+                      style: TextStyle(color: renkler.onSurfaceVariant),
                     ),
                     const SizedBox(height: 36),
                     const Text(
@@ -142,9 +134,7 @@ class _GirisScreenState extends State<GirisScreen> {
                     const SizedBox(height: 8),
                     Text(
                       'Kendi kütüphaneni oluştur ve ilerlemeni takip et.',
-                      style: TextStyle(
-                        color: renkler.onSurfaceVariant,
-                      ),
+                      style: TextStyle(color: renkler.onSurfaceVariant),
                     ),
                     const SizedBox(height: 24),
 
@@ -296,9 +286,7 @@ class _GirisScreenState extends State<GirisScreen> {
                     FilledButton(
                       onPressed: _kayitOl,
                       style: FilledButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 18,
-                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 18),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),

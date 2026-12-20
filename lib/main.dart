@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import 'theme/app_theme.dart';
 import 'models/kullanici.dart';
 import 'screens/giris_screen.dart';
@@ -36,9 +36,7 @@ class _OkumaRafimAppState extends State<OkumaRafimApp> {
                 });
               },
             )
-          : KesfetScreen(
-              kullaniciAdi: kullanici!.adSoyad,
-            ),
+          : KesfetScreen(kullaniciAdi: kullanici!.adSoyad),
     );
   }
 }

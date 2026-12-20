@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class BosDurum extends StatelessWidget {
@@ -31,28 +30,19 @@ class BosDurum extends StatelessWidget {
                 color: renkler.primaryContainer,
                 shape: BoxShape.circle,
               ),
-              child: Icon(
-                ikon,
-                size: 38,
-                color: renkler.onPrimaryContainer,
-              ),
+              child: Icon(ikon, size: 38, color: renkler.onPrimaryContainer),
             ),
             const SizedBox(height: 20),
             Text(
               baslik,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
               aciklama,
               textAlign: TextAlign.center,
-              style: TextStyle(
-                color: renkler.onSurfaceVariant,
-              ),
+              style: TextStyle(color: renkler.onSurfaceVariant),
             ),
             if (onTekrarDene != null) ...[
               const SizedBox(height: 20),

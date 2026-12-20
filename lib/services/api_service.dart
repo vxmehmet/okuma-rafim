@@ -1,14 +1,13 @@
-
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
 import '../models/kitap.dart';
 
 class ApiService {
   static const String _baseUrl = 'https://openlibrary.org';
 
-  Future<List<Kitap>> kitaplariGetir({
-    String sorgu = 'fiction',
-  }) async {
+  Future<List<Kitap>> kitaplariGetir({String sorgu = 'fiction'}) async {
     final url = Uri.parse('$_baseUrl/search.json').replace(
       queryParameters: {
         'q': sorgu,
@@ -18,9 +17,7 @@ class ApiService {
       },
     );
 
-    final response = await http
-        .get(url)
-        .timeout(const Duration(seconds: 20));
+    final response = await http.get(url).timeout(const Duration(seconds: 20));
 
     if (response.statusCode != 200) {
       throw Exception('Kitaplar yüklenemedi.');
@@ -30,9 +27,7 @@ class ApiService {
     final List kitaplar = veri['docs'] ?? [];
 
     return kitaplar
-        .map((kitap) => Kitap.fromJson(
-              Map<String, dynamic>.from(kitap),
-            ))
+        .map((kitap) => Kitap.fromJson(Map<String, dynamic>.from(kitap)))
         .where((kitap) => kitap.id.isNotEmpty)
         .toList();
   }
@@ -40,9 +35,7 @@ class ApiService {
   Future<String> aciklamaGetir(String kitapId) async {
     final url = Uri.parse('$_baseUrl$kitapId.json');
 
-    final response = await http
-        .get(url)
-        .timeout(const Duration(seconds: 20));
+    final response = await http.get(url).timeout(const Duration(seconds: 20));
 
     if (response.statusCode != 200) {
       throw Exception('Kitap açıklaması yüklenemedi.');

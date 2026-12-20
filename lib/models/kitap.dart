@@ -1,4 +1,3 @@
-
 class Kitap {
   final String id;
   final String baslik;

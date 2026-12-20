@@ -1,17 +1,15 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/kitap.dart';
 import '../services/api_service.dart';
 import '../widgets/kitap_card.dart';
 import '../widgets/bos_durum.dart';
+import 'kitap_detay_screen.dart';
 
 class KesfetScreen extends StatefulWidget {
   final String kullaniciAdi;
 
-  const KesfetScreen({
-    super.key,
-    required this.kullaniciAdi,
-  });
+  const KesfetScreen({super.key, required this.kullaniciAdi});
 
   @override
   State<KesfetScreen> createState() => _KesfetScreenState();
@@ -19,10 +17,10 @@ class KesfetScreen extends StatefulWidget {
 
 class _KesfetScreenState extends State<KesfetScreen> {
   final ApiService _apiService = ApiService();
-  final TextEditingController _aramaController =
-      TextEditingController();
+  final TextEditingController _aramaController = TextEditingController();
 
   List<Kitap> _kitaplar = [];
+  final List<Kitap> _rafKitaplari = [];
 
   bool _yukleniyor = true;
   bool _hataVar = false;
@@ -69,11 +67,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
   }
 
   List<String> get _turler {
-    final turler = _kitaplar
-        .map((kitap) => kitap.tur)
-        .toSet()
-        .toList()
-      ..sort();
+    final turler = _kitaplar.map((kitap) => kitap.tur).toSet().toList()..sort();
 
     return ['Tümü', ...turler];
   }
@@ -86,9 +80,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
           kitap.baslik.toLowerCase().contains(arama) ||
           kitap.yazar.toLowerCase().contains(arama);
 
-      final turUyumlu =
-          _secilenTur == 'Tümü' ||
-          kitap.tur == _secilenTur;
+      final turUyumlu = _secilenTur == 'Tümü' || kitap.tur == _secilenTur;
 
       return aramaUyumlu && turUyumlu;
     }).toList();
@@ -96,17 +88,14 @@ class _KesfetScreenState extends State<KesfetScreen> {
 
   Widget _kitapListesi() {
     if (_yukleniyor) {
-      return const Center(
-        child: CircularProgressIndicator(),
-      );
+      return const Center(child: CircularProgressIndicator());
     }
 
     if (_hataVar) {
       return BosDurum(
         ikon: Icons.wifi_off_rounded,
         baslik: 'Bağlantı kurulamadı',
-        aciklama:
-            'Kitaplar yüklenemedi. İnternet bağlantını kontrol et.',
+        aciklama: 'Kitaplar yüklenemedi. İnternet bağlantını kontrol et.',
         onTekrarDene: _kitaplariYukle,
       );
     }
@@ -117,8 +106,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
       return const BosDurum(
         ikon: Icons.search_off_rounded,
         baslik: 'Kitap bulunamadı',
-        aciklama:
-            'Farklı bir kitap adı, yazar veya tür ile tekrar dene.',
+        aciklama: 'Farklı bir kitap adı, yazar veya tür ile tekrar dene.',
       );
     }
 
@@ -129,18 +117,17 @@ class _KesfetScreenState extends State<KesfetScreen> {
         final sutunSayisi = genislik < 340
             ? 1
             : genislik < 600
-                ? 2
-                : genislik < 900
-                    ? 3
-                    : genislik < 1200
-                        ? 4
-                        : 5;
+            ? 2
+            : genislik < 900
+            ? 3
+            : genislik < 1200
+            ? 4
+            : 5;
 
         return GridView.builder(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
           itemCount: kitaplar.length,
-          gridDelegate:
-              SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: sutunSayisi,
             crossAxisSpacing: 14,
             mainAxisSpacing: 14,
@@ -152,9 +139,28 @@ class _KesfetScreenState extends State<KesfetScreen> {
             return KitapCard(
               kitap: kitap,
               onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(kitap.baslik),
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => KitapDetayScreen(
+                      kitap: kitap,
+                      raftaMi: _rafKitaplari.any((k) => k.id == kitap.id),
+                      onRafDegistir: (secilenKitap) {
+                        setState(() {
+                          final mevcut = _rafKitaplari.any(
+                            (k) => k.id == secilenKitap.id,
+                          );
+
+                          if (mevcut) {
+                            _rafKitaplari.removeWhere(
+                              (k) => k.id == secilenKitap.id,
+                            );
+                          } else {
+                            _rafKitaplari.add(secilenKitap);
+                          }
+                        });
+                      },
+                    ),
                   ),
                 );
               },
@@ -203,10 +209,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
                   const SizedBox(height: 5),
                   const Text(
                     'Yeni hikâyeler keşfet.',
-                    style: TextStyle(
-                      fontSize: 27,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: TextStyle(fontSize: 27, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 18),
                   TextField(
@@ -244,13 +247,10 @@ class _KesfetScreenState extends State<KesfetScreen> {
             SizedBox(
               height: 44,
               child: ListView.separated(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 scrollDirection: Axis.horizontal,
                 itemCount: _turler.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(width: 8),
+                separatorBuilder: (context, index) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
                   final tur = _turler[index];
 
@@ -290,9 +290,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
                 ],
               ),
             ),
-            Expanded(
-              child: _kitapListesi(),
-            ),
+            Expanded(child: _kitapListesi()),
           ],
         ),
       ),

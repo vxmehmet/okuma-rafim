@@ -1,16 +1,12 @@
-
 import 'package:flutter/material.dart';
+
 import '../models/kitap.dart';
 
 class KitapCard extends StatelessWidget {
   final Kitap kitap;
   final VoidCallback onTap;
 
-  const KitapCard({
-    super.key,
-    required this.kitap,
-    required this.onTap,
-  });
+  const KitapCard({super.key, required this.kitap, required this.onTap});
 
   Widget _varsayilanKapak(BuildContext context) {
     final renkler = Theme.of(context).colorScheme;

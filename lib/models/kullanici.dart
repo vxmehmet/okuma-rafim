@@ -1,4 +1,3 @@
-
 class Kullanici {
   final String adSoyad;
   final String email;
@@ -11,11 +10,7 @@ class Kullanici {
   });
 
   Map<String, dynamic> toJson() {
-    return {
-      'adSoyad': adSoyad,
-      'email': email,
-      'okumaHedefi': okumaHedefi,
-    };
+    return {'adSoyad': adSoyad, 'email': email, 'okumaHedefi': okumaHedefi};
   }
 
   factory Kullanici.fromJson(Map<String, dynamic> json) {

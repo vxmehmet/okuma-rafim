@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'istatistik_screen.dart';
 import '../models/kullanici.dart';
 import '../models/raf_kitap.dart';
 
@@ -246,6 +247,34 @@ class ProfilScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 28),
+
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.bar_chart_rounded,
+                      color: renkler.primary,
+                    ),
+                    title: const Text('Okuma istatistiklerim'),
+                    subtitle: const Text(
+                      'Okuma geçmişini ve hedeflerini incele',
+                    ),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => IstatistikScreen(
+                            kitaplar: kitaplar,
+                            okumaHedefi: kullanici.okumaHedefi,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 28),
+
                 const Text(
                   'Ayarlar',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),

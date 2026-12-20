@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'theme/app_theme.dart';
 import 'models/kullanici.dart';
 import 'screens/giris_screen.dart';
+import 'screens/kesfet_screen.dart';
 
 void main() {
   runApp(const OkumaRafimApp());
@@ -35,25 +36,8 @@ class _OkumaRafimAppState extends State<OkumaRafimApp> {
                 });
               },
             )
-          : Scaffold(
-              appBar: AppBar(
-                title: const Text('Okuma Rafım'),
-                actions: [
-                  Switch(
-                    value: isDarkMode,
-                    onChanged: (value) {
-                      setState(() {
-                        isDarkMode = value;
-                      });
-                    },
-                  ),
-                ],
-              ),
-              body: Center(
-                child: Text(
-                  'Hoş geldin, ${kullanici!.adSoyad}!',
-                ),
-              ),
+          : KesfetScreen(
+              kullaniciAdi: kullanici!.adSoyad,
             ),
     );
   }

@@ -6,6 +6,7 @@ import '../models/kullanici.dart';
 import '../services/storage_service.dart';
 import 'kesfet_screen.dart';
 import 'rafim_screen.dart';
+import 'profil_screen.dart';
 
 class AnaScreen extends StatefulWidget {
   final Kullanici kullanici;
@@ -132,52 +133,12 @@ class _AnaScreenState extends State<AnaScreen> {
         onGuncelle: _kitapGuncelle,
         onSil: _kitapSil,
       ),
-      Scaffold(
-        appBar: AppBar(title: const Text('Profil')),
-        body: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 40,
-                    backgroundColor: renkler.primaryContainer,
-                    child: Icon(
-                      Icons.person_outline_rounded,
-                      size: 40,
-                      color: renkler.primary,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    widget.kullanici.adSoyad,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(widget.kullanici.email),
-                  const SizedBox(height: 24),
-                  SwitchListTile(
-                    title: const Text('Koyu tema'),
-                    secondary: const Icon(Icons.dark_mode_outlined),
-                    value: widget.isDarkMode,
-                    onChanged: widget.onTemaDegistir,
-                  ),
-                  const SizedBox(height: 16),
-                  OutlinedButton.icon(
-                    onPressed: widget.onCikis,
-                    icon: const Icon(Icons.logout),
-                    label: const Text('Çıkış yap'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
+      ProfilScreen(
+        kullanici: widget.kullanici,
+        kitaplar: _rafKitaplari,
+        isDarkMode: widget.isDarkMode,
+        onTemaDegistir: widget.onTemaDegistir,
+        onCikis: widget.onCikis,
       ),
     ];
 

@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Okuma Rafım ile yeni kitaplar keşfet, kendi kitap rafını oluştur ve okuma ilerlemeni takip et."
+    />
+
+    <title>Okuma Rafım — Kişisel Okuma Asistanın</title>
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <header class="header">
+      <nav class="navbar container">
+        <a href="#" class="logo">
+          <span class="logo-icon">📖</span>
+          Okuma Rafım
+        </a>
+
+        <button
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Menüyü aç"
+          aria-controls="navLinks"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
+
+        <div class="nav-links" id="navLinks">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#ekranlar">Ekranlar</a>
+          <a href="#teknolojiler">Teknolojiler</a>
+          <a href="#hakkinda">Hakkında</a>
+
+          <button
+            class="theme-toggle"
+            id="themeToggle"
+            aria-label="Temayı değiştir"
+          >
+            ☾
+          </button>
+
+          <a
+            href="https://github.com/vxmehmet/okuma-rafim"
+            class="button button-small"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Ana tanıtım alanı -->
+      <section class="hero container">
+        <div class="hero-content">
+          <span class="eyebrow"> KİŞİSEL OKUMA ASİSTANIN </span>
+
+          <h1>
+            Her kitap,<br />
+            <span>yeni bir başlangıç.</span>
+          </h1>
+
+          <p>
+            Yeni kitaplar keşfet, kendi kitap rafını oluştur ve okuma
+            alışkanlıklarını geliştir. Tüm okuma yolculuğun tek bir uygulamada.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#ozellikler" class="button"> Uygulamayı keşfet </a>
+
+            <a
+              href="https://github.com/vxmehmet/okuma-rafim"
+              class="button button-outline"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Kaynak kodu
+            </a>
+          </div>
+
+          <div class="hero-tags">
+            <span>✓ Ücretsiz</span>
+            <span>✓ Yerel depolama</span>
+            <span>✓ Android</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <img
+              src="assets/kesfet.png"
+              alt="Okuma Rafım keşfet ekranı"
+              class="app-image"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Proje bilgileri -->
+      <section class="project-stats container">
+        <div class="stat">
+          <strong>6</strong>
+          <span>Uygulama ekranı</span>
+        </div>
+
+        <div class="stat">
+          <strong>6/6</strong>
+          <span>Başarılı birim testi</span>
+        </div>
+
+        <div class="stat">
+          <strong>2</strong>
+          <span>Tema seçeneği</span>
+        </div>
+
+        <div class="stat">
+          <strong>REST</strong>
+          <span>API entegrasyonu</span>
+        </div>
+      </section>
+
+      <!-- Özellikler -->
+      <section class="section container" id="ozellikler">
+        <div class="section-heading">
+          <span class="eyebrow">ÖZELLİKLER</span>
+          <h2>Okuma deneyimini geliştir.</h2>
+          <p>Kitaplarla ilgili ihtiyacın olan temel özellikler bir arada.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔎</div>
+            <h3>Kitap keşfet</h3>
+            <p>
+              Open Library API ile yeni kitaplar keşfet, kitap adına veya yazara
+              göre arama yap.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>Kendi rafını oluştur</h3>
+            <p>
+              Beğendiğin kitapları rafına ekle ve okuma durumlarına göre
+              düzenle.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>İlerlemeni takip et</h3>
+            <p>
+              Kaldığın sayfayı kaydet ve kitaplarını ne kadar tamamladığını
+              görüntüle.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Okuma hedefleri</h3>
+            <p>
+              Aylık okuma hedefini belirle ve hedeflerine ne kadar yaklaştığını
+              gör.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🌙</div>
+            <h3>Açık ve koyu tema</h3>
+            <p>
+              Kullanım tercihine uygun temayı seç ve rahat bir okuma deneyimi
+              yaşa.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">💾</div>
+            <h3>Kalıcı depolama</h3>
+            <p>
+              Kitap rafın, okuma ilerlemen ve tema tercihin cihazında saklanır.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ekran görüntüleri -->
+      <section class="section screenshots-section" id="ekranlar">
+        <div class="container">
+          <div class="section-heading">
+            <span class="eyebrow">UYGULAMA EKRANLARI</span>
+            <h2>Okuma Rafım'a yakından bak.</h2>
+            <p>Sade, modern ve kullanıcı dostu bir arayüz.</p>
+          </div>
+
+          <div class="screenshots-grid">
+            <figure class="screenshot-card">
+              <img
+                src="assets/giris.png"
+                alt="Giriş ve kayıt ekranı"
+                loading="lazy"
+              />
+              <figcaption>Giriş / Kayıt</figcaption>
+            </figure>
+
+            <figure class="screenshot-card">
+              <img
+                src="assets/kesfet.png"
+                alt="Kitap keşfetme ekranı"
+                loading="lazy"
+              />
+              <figcaption>Keşfet</figcaption>
+            </figure>
+
+            <figure class="screenshot-card">
+              <img
+                src="assets/detay.png"
+                alt="Kitap detay ekranı"
+                loading="lazy"
+              />
+              <figcaption>Kitap detayı</figcaption>
+            </figure>
+
+            <figure class="screenshot-card">
+              <img
+                src="assets/rafim.png"
+                alt="Kişisel kitap rafı ekranı"
+                loading="lazy"
+              />
+              <figcaption>Rafım</figcaption>
+            </figure>
+
+            <figure class="screenshot-card">
+              <img
+                src="assets/profil.png"
+                alt="Kullanıcı profil ekranı"
+                loading="lazy"
+              />
+              <figcaption>Profil</figcaption>
+            </figure>
+
+            <figure class="screenshot-card">
+              <img
+                src="assets/istatistik.png"
+                alt="Okuma istatistikleri ekranı"
+                loading="lazy"
+              />
+              <figcaption>İstatistikler</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Teknolojiler -->
+      <section class="section container" id="teknolojiler">
+        <div class="section-heading">
+          <span class="eyebrow">TEKNOLOJİLER</span>
+          <h2>Modern teknolojilerle geliştirildi.</h2>
+          <p>
+            Mobil uygulama geliştirme ve web teknolojileri bir arada kullanıldı.
+          </p>
+        </div>
+
+        <div class="technology-grid">
+          <div class="technology-card">Flutter</div>
+          <div class="technology-card">Dart</div>
+          <div class="technology-card">Open Library API</div>
+          <div class="technology-card">HTTP</div>
+          <div class="technology-card">SharedPreferences</div>
+          <div class="technology-card">Flutter Test</div>
+          <div class="technology-card">HTML / CSS / JS</div>
+          <div class="technology-card">Git / GitHub</div>
+        </div>
+      </section>
+
+      <!-- Proje hakkında -->
+      <section class="section container" id="hakkinda">
+        <div class="about-card">
+          <span class="eyebrow">PROJE HAKKINDA</span>
+
+          <h2>Bir dönem projesinden daha fazlası.</h2>
+
+          <p>
+            Okuma Rafım, kitap okuma alışkanlıklarını desteklemek ve
+            kullanıcıların okuma süreçlerini kolayca yönetebilmesini sağlamak
+            amacıyla geliştirilmiştir.
+          </p>
+
+          <p>
+            Sakarya Uygulamalı Bilimler Üniversitesi, Bilişim Teknolojileri
+            Meslek Yüksekokulu, Ön Yüz Yazılım Geliştirme programı kapsamında
+            hazırlanmıştır.
+          </p>
+
+          <div class="developer">
+            <div class="developer-avatar">MK</div>
+            <div>
+              <h3>Mehmet Kulaksız</h3>
+              <span>Uygulama geliştiricisi</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- İndirme alanı -->
+      <section class="section container">
+        <div class="download-card">
+          <h2>Okuma yolculuğuna başla.</h2>
+
+          <p>
+            Okuma Rafım'ın kaynak kodlarını incele ve proje hakkında daha fazla
+            bilgi edin.
+          </p>
+
+          <div class="download-buttons">
+            <a
+              href="https://github.com/vxmehmet/okuma-rafim"
+              class="button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub'da görüntüle
+            </a>
+
+            <button class="button button-outline" disabled>
+              APK — Yakında
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-content">
+        <a href="#" class="logo">
+          <span class="logo-icon">📖</span>
+          Okuma Rafım
+        </a>
+
+        <p>© 2026 Mehmet Kulaksız</p>
+
+        <a
+          href="https://github.com/vxmehmet/okuma-rafim"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

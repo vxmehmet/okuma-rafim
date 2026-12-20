@@ -165,7 +165,10 @@ class _RafimScreenState extends State<RafimScreen> {
       },
     );
 
-    controller.dispose();
+    Future.delayed(
+      const Duration(milliseconds: 500),
+      () => controller.dispose(),
+    );
 
     if (!mounted || yeniSayfa == null) return;
 

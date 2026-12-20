@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models/kitap.dart';
+import '../models/raf_kitap.dart';
 import '../services/api_service.dart';
 import '../widgets/kitap_card.dart';
 import '../widgets/bos_durum.dart';
@@ -8,8 +9,15 @@ import 'kitap_detay_screen.dart';
 
 class KesfetScreen extends StatefulWidget {
   final String kullaniciAdi;
+  final List<RafKitap> rafKitaplari;
+  final ValueChanged<Kitap> onRafDegistir;
 
-  const KesfetScreen({super.key, required this.kullaniciAdi});
+  const KesfetScreen({
+    super.key,
+    required this.kullaniciAdi,
+    required this.rafKitaplari,
+    required this.onRafDegistir,
+  });
 
   @override
   State<KesfetScreen> createState() => _KesfetScreenState();
@@ -17,10 +25,10 @@ class KesfetScreen extends StatefulWidget {
 
 class _KesfetScreenState extends State<KesfetScreen> {
   final ApiService _apiService = ApiService();
+
   final TextEditingController _aramaController = TextEditingController();
 
   List<Kitap> _kitaplar = [];
-  final List<Kitap> _rafKitaplari = [];
 
   bool _yukleniyor = true;
   bool _hataVar = false;
@@ -86,6 +94,21 @@ class _KesfetScreenState extends State<KesfetScreen> {
     }).toList();
   }
 
+  void _kitapDetayiniAc(Kitap kitap) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => KitapDetayScreen(
+          kitap: kitap,
+          raftaMi: widget.rafKitaplari.any(
+            (rafKitap) => rafKitap.kitap.id == kitap.id,
+          ),
+          onRafDegistir: widget.onRafDegistir,
+        ),
+      ),
+    );
+  }
+
   Widget _kitapListesi() {
     if (_yukleniyor) {
       return const Center(child: CircularProgressIndicator());
@@ -138,32 +161,7 @@ class _KesfetScreenState extends State<KesfetScreen> {
 
             return KitapCard(
               kitap: kitap,
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => KitapDetayScreen(
-                      kitap: kitap,
-                      raftaMi: _rafKitaplari.any((k) => k.id == kitap.id),
-                      onRafDegistir: (secilenKitap) {
-                        setState(() {
-                          final mevcut = _rafKitaplari.any(
-                            (k) => k.id == secilenKitap.id,
-                          );
-
-                          if (mevcut) {
-                            _rafKitaplari.removeWhere(
-                              (k) => k.id == secilenKitap.id,
-                            );
-                          } else {
-                            _rafKitaplari.add(secilenKitap);
-                          }
-                        });
-                      },
-                    ),
-                  ),
-                );
-              },
+              onTap: () => _kitapDetayiniAc(kitap),
             );
           },
         );
